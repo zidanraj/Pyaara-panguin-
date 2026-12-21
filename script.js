@@ -1,56 +1,95 @@
 const song = document.getElementById("mySong");
-const playPauseBtn = document.getElementById("playPauseBtn");
-const player = document.getElementById("custom-player");
+const player = document.getElementById("player-container");
 
-function startEverything() {
-    // 1. Music Start
-    song.play().catch(e => console.log("Music click ke bina nahi chalta"));
+// 1. Dynamic Greeting
+const hours = new Date().getHours();
+const greet = hours < 12 ? "Good Morning" : hours < 18 ? "Good Afternoon" : "Good Evening";
+document.getElementById('greeting').innerText = `${greet}, Reshmin! 🐧`;
+
+// 2. Start Celebration (Confetti & Music)
+function startCelebration() {
+    song.play();
+    player.classList.remove("hide-player");
     
-    // 2. Show Player
-    player.classList.remove("player-hidden");
+    // Confetti Burst
+    var duration = 3 * 1000;
+    var end = Date.now() + duration;
 
-    // 3. Go to Page 2
+    (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4081', '#ff80ab'] });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4081', '#ff80ab'] });
+        if (Date.now() < end) { requestAnimationFrame(frame); }
+    }());
+
     nextPage('page2');
+    typeWriter("msg-text", "Mujhe pata tha tum 'Yes' hi kahogi! ❤️ Tujhse baat karna, tujhe sochna... sab kuch kitna sukoon deta hai na? Tu meri life ki sabse pyaari 'Pyaara Panguin' hai. 🎀", 50, () => {
+        document.getElementById('next-to-photo').style.display = 'inline-block';
+    });
 }
 
-function nextPage(pageId) {
-    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-}
-
-function handleNo() {
-    document.getElementById('error-msg').style.display = 'block';
-}
-
-function togglePlay() {
-    if (song.paused) {
-        song.play();
-        playPauseBtn.innerText = "⏸️ Pause";
-    } else {
-        song.pause();
-        playPauseBtn.innerText = "▶️ Play";
+// 3. Typewriter Effect Function
+function typeWriter(id, text, speed, callback) {
+    let i = 0;
+    const element = document.getElementById(id);
+    element.innerHTML = "";
+    function type() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        } else if (callback) {
+            callback();
+        }
     }
+    type();
 }
 
-function forwardAudio() { song.currentTime += 10; }
-function rewindAudio() { song.currentTime -= 10; }
+// 4. Move "No" Button (Fun Interaction)
+function moveNoButton() {
+    const btn = document.getElementById('noBtn');
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+    btn.style.position = 'absolute';
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+}
 
-// Relationship Start Date: 13 Dec 2026
+// 5. Heart Trail on Mouse/Touch
+document.addEventListener('mousemove', (e) => {
+    const heart = document.createElement('div');
+    heart.innerHTML = '❤️';
+    heart.className = 'heart-trail';
+    heart.style.left = e.pageX + 'px';
+    heart.style.top = e.pageY + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+});
+
+// Custom Timer and Page switching
+function nextPage(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if(id === 'page4') startLetter();
+}
+
+function startLetter() {
+    const letterText = "Humara ye khoobsurat rishta 13th December 2026 ko shuru hua tha... Teri aankhein... uff! Your eyes are like a galaxy, and I’m happily lost in them. ✨ I promise to be your partner forever. Let's make this journey unforgettable!";
+    typeWriter("typewriter-letter", letterText, 40);
+}
+
+// Timer Logic
 const startDate = new Date("2026-12-13T00:00:00");
+setInterval(() => {
+    const diff = new Date() - startDate;
+    const days = Math.floor(diff / 86400000);
+    const hrs = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    document.getElementById("timer").innerText = `Together: ${days}d ${hrs}h ${mins}m ${secs}s`;
+}, 1000);
 
-function updateTimer() {
-    const now = new Date();
-    const diff = now - startDate;
-    if (diff < 0) {
-        document.getElementById("timer").innerHTML = "The journey starts on Dec 13! ✨";
-        return;
-    }
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-    document.getElementById("timer").innerHTML = `Together since: ${days}d ${hours}h ${mins}m ${secs}s`;
+function togglePlay() { 
+    if(song.paused) { song.play(); document.getElementById('playBtn').innerText = "⏸️"; }
+    else { song.pause(); document.getElementById('playBtn').innerText = "▶️"; }
 }
-
-setInterval(updateTimer, 1000);
-updateTimer();
+song.ontimeupdate = () => { document.getElementById('progress').style.width = (song.currentTime / song.duration) * 100 + "%"; };
