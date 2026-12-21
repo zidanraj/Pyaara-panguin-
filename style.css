@@ -1,109 +1,31 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 body {
     font-family: 'Poppins', sans-serif;
     background: linear-gradient(135deg, #ffc1e3 0%, #f8bbd0 100%);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center; /* Center horizontally & vertically */
-    color: #4a1c2c;
-    padding: 20px;
-    overflow: hidden;
+    min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    color: #4a1c2c; padding: 20px; overflow: hidden;
 }
-
-section {
-    display: none;
-    width: 100%;
-    max-width: 400px;
-    animation: fadeIn 0.5s ease;
-}
-
-section.active {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.9); }
-    to { opacity: 1; transform: scale(1); }
-}
+section { display: none; width: 100%; max-width: 400px; animation: fadeIn 0.5s ease; }
+section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
 
 .glass-card {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-radius: 30px;
-    padding: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-    text-align: center;
+    background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border-radius: 30px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); text-align: center;
 }
-
-h3#greeting { font-size: 1.1rem; margin-bottom: 5px; color: #ff4081; }
-h2.question { font-size: 1.8rem; margin-bottom: 25px; }
-
 .main-btn {
-    background: #ff4081;
-    color: white;
-    border: none;
-    padding: 14px 28px;
-    border-radius: 50px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 10px;
-    width: 100%;
-    display: block;
-    box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+    background: #ff4081; color: white; border: none; padding: 14px 28px;
+    border-radius: 50px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px;
 }
+.no-btn { background: #ff4081; opacity: 0.8; transition: 0.2s; }
+.main-photo { width: 100%; border-radius: 20px; border: 6px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
 
-.no-btn {
-    background: #ff4081; /* Isko bhi waisa hi rakha hai taaki confuse ho jaye */
-    opacity: 0.8;
-}
-
-/* ERROR MESSAGE FIX */
-#error-msg {
-    display: none; /* PEHLE SE NAHI DIKHEGA */
-    color: #ff4081;
-    margin-top: 15px;
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-
-/* IMAGE FIX */
-.main-photo {
-    width: 100%;
-    height: auto;
-    border-radius: 20px;
-    border: 6px solid white;
-}
-
-/* PLAYER STYLING */
 #player-container {
-    position: fixed;
-    bottom: 20px;
-    width: 90%;
-    max-width: 350px;
-    background: #ff4081;
-    color: white;
-    padding: 15px;
-    border-radius: 20px;
-    text-align: center;
-    z-index: 1000;
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #ff4081; color: white; padding: 12px; border-radius: 20px; width: 90%; max-width: 320px; text-align: center; z-index: 1000;
 }
 .hide-player { display: none !important; }
-
-.controls button {
-    background: white;
-    color: #ff4081;
-    border: none;
-    padding: 5px 15px;
-    border-radius: 10px;
-    margin: 0 5px;
-    font-weight: bold;
-}
+.controls button { background: white; color: #ff4081; border: none; padding: 8px 15px; border-radius: 12px; font-weight: bold; }
+.letter-card { text-align: left; max-height: 80vh; overflow-y: auto; }
+.timer-final { font-weight: bold; color: #ff4081; text-align: center; margin-top: 15px; background: rgba(255,255,255,0.4); padding: 10px; border-radius: 10px; }
