@@ -13,7 +13,7 @@ body {
     align-items: center;
     color: #5d4037;
     padding: 20px;
-    overflow-x: hidden;
+    padding-bottom: 120px; /* Space for player */
 }
 
 section {
@@ -23,9 +23,7 @@ section {
     animation: fadeIn 0.8s ease-in-out;
 }
 
-section.active {
-    display: block;
-}
+section.active { display: block; }
 
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
@@ -35,112 +33,53 @@ section.active {
 .glass-card {
     background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    padding: 30px;
     border-radius: 30px;
+    padding: 30px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
     text-align: center;
 }
 
-h1 {
-    font-family: 'Dancing Script', cursive;
-    font-size: 2.5rem;
-    color: #ff4081;
-    margin-bottom: 15px;
-}
-
-.question {
-    font-size: 1.5rem;
-    margin-bottom: 25px;
-}
-
-.btn-group {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
+h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #ff4081; margin-bottom: 15px; }
 
 .main-btn {
-    background: #ff4081;
-    color: white;
-    border: none;
-    padding: 12px 30px;
-    border-radius: 50px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
+    background: #ff4081; color: white; border: none; padding: 12px 25px;
+    border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s;
 }
 
-.no-btn {
-    background: #9e9e9e;
-}
+.no-btn { background: #9e9e9e; margin-left: 10px; }
 
-.main-btn:hover {
-    transform: scale(1.1);
-}
+.main-photo { width: 100%; max-width: 300px; border-radius: 20px; border: 8px solid white; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
 
-#error-msg {
-    display: none;
-    color: #ff4081;
-    margin-top: 20px;
-    font-weight: bold;
-    animation: shake 0.5s;
-}
+.photo-caption { margin-top: 10px; font-weight: 700; color: #ff4081; font-size: 1.2rem; }
 
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
-}
-
-/* Image Proper Sizing */
-.main-photo {
-    width: 100%;
-    max-width: 300px;
-    border-radius: 20px;
-    border: 8px solid white;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-}
-
-.photo-caption {
-    margin-top: 10px;
-    font-weight: 700;
-    color: #ff4081;
-    font-size: 1.2rem;
-}
-
-.letter-card {
-    text-align: left;
-    max-height: 80vh;
-    overflow-y: auto;
-}
-
-.pickup-line {
-    background: rgba(255, 64, 129, 0.1);
-    padding: 10px;
-    border-left: 4px solid #ff4081;
-    font-style: italic;
-    margin: 15px 0;
-}
-
-.timer-final {
-    font-weight: bold;
-    color: #ff4081;
-    text-align: center;
-    margin-top: 20px;
-}
-
-.spotify-player {
+/* Custom Player Styles */
+#custom-player {
     position: fixed;
     bottom: 20px;
-    right: 20px;
-    width: 280px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 64, 129, 0.9);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 300px;
+    z-index: 1000;
+    transition: 0.5s;
 }
 
-@media (max-width: 480px) {
-    .spotify-player {
-        width: 90%;
-        left: 5%;
-        bottom: 10px;
-    }
+.player-hidden { bottom: -150px !important; }
+
+.player-controls { display: flex; justify-content: space-between; margin-top: 10px; }
+
+.player-controls button {
+    background: white; color: #ff4081; border: none; padding: 5px 10px;
+    border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 0.8rem;
 }
+
+#error-msg { display: none; color: #ff4081; margin-top: 15px; font-weight: bold; }
+
+.letter-card { text-align: left; max-height: 70vh; overflow-y: auto; }
+.pickup-line { background: rgba(255, 64, 129, 0.1); padding: 10px; border-left: 4px solid #ff4081; font-style: italic; margin: 15px 0; }
+.timer-final { font-weight: bold; color: #ff4081; text-align: center; margin-top: 20px; }
