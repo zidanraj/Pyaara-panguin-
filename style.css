@@ -10,18 +10,16 @@ body {
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Mobile par upar se thoda space rahega */
+    align-items: center; /* Center horizontally & vertically */
     color: #4a1c2c;
     padding: 20px;
-    overflow-x: hidden;
-    width: 100%;
+    overflow: hidden;
 }
 
 section {
     display: none;
     width: 100%;
-    max-width: 400px; /* Card ki width control karne ke liye */
-    margin-top: 40px; /* Card thoda niche se shuru ho */
+    max-width: 400px;
     animation: fadeIn 0.5s ease;
 }
 
@@ -39,19 +37,14 @@ section.active {
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
     border-radius: 30px;
-    padding: 25px;
+    padding: 30px;
     border: 1px solid rgba(255, 255, 255, 0.4);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
     text-align: center;
-    width: 100%; /* Mobile screen ki width pakdega */
 }
 
-h1 {
-    font-family: 'Dancing Script', cursive;
-    font-size: 2.2rem;
-    color: #ff4081;
-    margin-bottom: 15px;
-}
+h3#greeting { font-size: 1.1rem; margin-bottom: 5px; color: #ff4081; }
+h2.question { font-size: 1.8rem; margin-bottom: 25px; }
 
 .main-btn {
     background: #ff4081;
@@ -59,103 +52,58 @@ h1 {
     border: none;
     padding: 14px 28px;
     border-radius: 50px;
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-weight: 600;
     cursor: pointer;
-    margin-top: 15px;
-    width: 100%; /* Button poora bada dikhega */
+    margin-top: 10px;
+    width: 100%;
+    display: block;
     box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
 }
 
-/* Image styling fix */
-.photo-wrapper {
-    width: 100%;
-    margin-bottom: 15px;
+.no-btn {
+    background: #ff4081; /* Isko bhi waisa hi rakha hai taaki confuse ho jaye */
+    opacity: 0.8;
 }
 
+/* ERROR MESSAGE FIX */
+#error-msg {
+    display: none; /* PEHLE SE NAHI DIKHEGA */
+    color: #ff4081;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* IMAGE FIX */
 .main-photo {
     width: 100%;
     height: auto;
-    max-height: 400px;
-    object-fit: cover;
     border-radius: 20px;
     border: 6px solid white;
 }
 
-.photo-caption {
-    margin-top: 10px;
-    font-weight: 700;
-    color: #ff4081;
-    font-size: 1.1rem;
-}
-
-/* Letter Section Fix */
-.letter-card {
-    text-align: left;
-    max-height: 80vh;
-    overflow-y: auto;
-}
-
-.letter-content p {
-    margin-bottom: 12px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-
-.timer-final {
-    font-weight: bold;
-    color: #ff4081;
-    text-align: center;
-    margin-top: 15px;
-    font-size: 1rem;
-    background: rgba(255,255,255,0.5);
-    padding: 10px;
-    border-radius: 15px;
-}
-
-/* Heart Trail */
-.heart-trail {
-    position: fixed;
-    pointer-events: none;
-    font-size: 20px;
-    animation: fly 1s linear forwards;
-    z-index: 9999;
-}
-@keyframes fly { to { transform: translateY(-100px); opacity: 0; } }
-
-/* Player Fix */
+/* PLAYER STYLING */
 #player-container {
     position: fixed;
     bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+    width: 90%;
+    max-width: 350px;
     background: #ff4081;
     color: white;
     padding: 15px;
-    border-radius: 25px;
-    width: 90%;
-    max-width: 350px;
+    border-radius: 20px;
     text-align: center;
     z-index: 1000;
-    transition: 0.5s;
 }
-
-.hide-player { bottom: -200px !important; }
-
-.controls {
-    display: flex;
-    justify-content: space-around;
-    margin: 10px 0;
-}
+.hide-player { display: none !important; }
 
 .controls button {
     background: white;
-    border: none;
-    padding: 8px 20px;
-    border-radius: 15px;
     color: #ff4081;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 10px;
+    margin: 0 5px;
     font-weight: bold;
 }
-
-.prog-bg { background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; margin-top: 5px; }
-#progress { background: white; height: 100%; width: 0%; border-radius: 3px; }
