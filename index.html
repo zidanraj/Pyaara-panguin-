@@ -6,84 +6,71 @@
     <title>For My Pyaara Panguin - Reshmin</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- Confetti Library for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <!-- AUDIO ELEMENT (Hidden) -->
+    <div id="heart-trail-container"></div>
+
     <audio id="mySong" loop>
-        <source src="https://www.pagalworld.com.sb/files/download/id/2357" type="audio/mpeg">
+        <source src="music.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- PAGE 1: THE LOVE TEST -->
+    <!-- PAGE 1: LOGIN -->
     <section id="page1" class="active">
-        <div class="glass-card">
+        <div class="glass-card floating">
             <div class="panguin-emoji">🐧</div>
-            <h1>Hey Reshmin!</h1>
+            <h3 id="greeting">Hello, Reshmin!</h3>
             <h2 class="question">You love me??</h2>
             <div class="btn-group">
-                <button class="main-btn yes-btn" onclick="startEverything()">Yes ❤️</button>
-                <button class="main-btn no-btn" onclick="handleNo()">No 🥺</button>
+                <button class="main-btn yes-btn" onclick="startCelebration()">Yes ❤️</button>
+                <button class="main-btn no-btn" id="noBtn" onmouseover="moveNoButton()" onclick="handleNo()">No 🥺</button>
             </div>
             <p id="error-msg">Galat jawaab! Click on YES 😤</p>
         </div>
     </section>
 
-    <!-- PAGE 2: PYAARA MESSAGE -->
+    <!-- PAGE 2: MESSAGE -->
     <section id="page2">
         <div class="glass-card">
-            <h1>I Knew It! ✨</h1>
-            <p class="sweet-msg">
-                Mujhe pata tha tum 'Yes' hi kahogi! ❤️ <br><br>
-                Reshmin, in a world full of temporary things, you are my permanent feeling. 
-                Tujhse baat karna, tujhe sochna... sab kuch kitna sukoon deta hai na? 
-                Tu sirf meri partner nahi, meri favorite person hai!
-            </p>
-            <button class="main-btn" onclick="nextPage('page3')">Next: Something Special ➡️</button>
+            <h1 class="glow-text">I Knew It! ✨</h1>
+            <p class="sweet-msg typewriter" id="msg-text"></p>
+            <button class="main-btn" id="next-to-photo" style="display:none" onclick="nextPage('page3')">Next: Something Special ➡️</button>
         </div>
     </section>
 
-    <!-- PAGE 3: THE PHOTO SECTION -->
+    <!-- PAGE 3: PHOTO -->
     <section id="page3">
         <div class="glass-card">
             <div class="photo-wrapper">
                 <img src="https://i.ibb.co/KcYC5fvP/IMG-20261221-193933-217.jpg" alt="Reshmin" class="main-photo">
-                <div class="photo-caption">MERA PYAARAA PANGUIN 🐧</div>
+                <div class="photo-caption pulse">MERA PYAARAA PANGUIN 🐧</div>
             </div>
-            <div class="photo-note">
-                <p>I know humare paas abhi sirf ek hi photo hai, par don't worry my love... 
-                Ye toh bas shuruat hai. Jald hi hamari gallery aisi hazaron photos se bhari hogi. 
-                Our best moments are yet to be captured! 📸✨</p>
-            </div>
+            <p class="photo-note italic">Our first photo of many more to come... 📸✨</p>
             <button class="main-btn" onclick="nextPage('page4')">Read My Heart 💌</button>
         </div>
     </section>
 
-    <!-- PAGE 4: THE FINAL LETTER -->
+    <!-- PAGE 4: LETTER -->
     <section id="page4">
         <div class="glass-card letter-card">
-            <h1>To My Dearest Reshmin,</h1>
-            <div class="letter-content">
-                <p>Humara ye khoobsurat rishta <strong>13th December 2026</strong> ko shuru hua tha...</p>
-                <p>Bhale hi hume zyada time nahi hua saath mein, par jitna bhi waqt guzra hai, wo meri life ka sabse best part hai. </p>
-                <p>Teri aankhein... uff! <strong>Your eyes are like a galaxy, and I’m happily lost in them.</strong> 
-                Jab bhi tu mujhe dekhti hai, aisa lagta hai ki duniya thamm gayi hai.</p>
-                <p class="pickup-line">"Are you a magician? Because whenever I look at you, everyone else disappears." ✨</p>
-                <p>I promise to be your 'Pyaara Panguin' partner forever. Let's make this journey unforgettable!</p>
-                <div class="timer-final" id="timer">Loading our time...</div>
-            </div>
-            <p class="signoff">With all my love,<br>Yours Forever ❤️</p>
-            <button class="main-btn" onclick="nextPage('page1')">Go Back to Start 🔄</button>
+            <h1>Dear Reshmin...</h1>
+            <div id="typewriter-letter" class="letter-content"></div>
+            <div class="timer-final" id="timer"></div>
+            <p class="signoff">Yours, Forever ❤️</p>
+            <button class="main-btn" onclick="location.reload()">Start Over 🔄</button>
         </div>
     </section>
 
-    <!-- CUSTOM MUSIC PLAYER -->
-    <div id="custom-player" class="player-hidden">
-        <p>🎵 Tu Chahiye - Atif Aslam</p>
-        <div class="player-controls">
-            <button onclick="rewindAudio()">⏪ 10s</button>
-            <button id="playPauseBtn" onclick="togglePlay()">⏸️ Pause</button>
-            <button onclick="forwardAudio()">10s ⏩</button>
+    <div id="player-container" class="hide-player">
+        <div class="song-info">🎵 Tu Chahiye - Atif Aslam</div>
+        <div class="controls">
+            <button onclick="changeTime(-10)">⏪</button>
+            <button id="playBtn" onclick="togglePlay()">⏸️</button>
+            <button onclick="changeTime(10)">⏩</button>
         </div>
+        <div class="progress-container"><div id="progress"></div></div>
     </div>
 
     <script src="script.js"></script>
