@@ -1,28 +1,21 @@
 const song = document.getElementById("mySong");
 
-// 1. Dynamic Greeting
+// 1. Greeting
 const hr = new Date().getHours();
 const greetText = hr < 12 ? "Good Morning" : hr < 18 ? "Good Afternoon" : "Good Evening";
 document.getElementById('greeting').innerText = `🐧 ${greetText}, Reshmin! 🐧`;
 
-// 2. Start Logic (THIS TRIGGERS MUSIC)
+// 2. YES Button Click - Music Starts HERE
 function startEverything() {
-    // FORCE PLAY LOGIC
+    // Hard Play music
     song.play().then(() => {
-        console.log("Music started!");
+        console.log("Atif Aslam is playing...");
     }).catch(e => {
-        console.error("Music failed, retrying...", e);
-        // Retry logic
-        song.muted = false;
-        song.play();
+        console.log("Music blocked, waiting for interaction");
     });
-    
-    // Show Player
-    document.getElementById("player-container").classList.remove("hide-player");
-    
-    // Confetti
-    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
 
+    document.getElementById("player-container").classList.remove("hide-player");
+    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
     nextPage('page2');
     
     typeWriter("msg-text", "Mujhe pata tha tum 'Yes' hi kahogi! ❤️ Tujhse baat karna, tujhe sochna... sab kuch kitna sukoon deta hai na? Tu meri life ki sabse pyaari 'Pyaara Panguin' hai. 🎀", 50, () => {
@@ -30,24 +23,15 @@ function startEverything() {
     });
 }
 
-// 3. NO Button Logic
 function handleNo() {
-    const errorMsg = document.getElementById('error-msg');
-    errorMsg.style.display = 'block'; // AB DIKHEGA CLICK PAR
-    
-    // Button bhagega
+    document.getElementById('error-msg').style.display = 'block';
     const btn = document.getElementById('noBtn');
     btn.style.position = 'absolute';
     btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
-    btn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
 }
+function moveNoButton() { handleNo(); }
 
-function moveNoButton() {
-    // PC users ke liye mouseover par bhi bhagega
-    handleNo();
-}
-
-// Typewriter
 function typeWriter(id, text, speed, cb) {
     let i = 0; const el = document.getElementById(id); el.innerHTML = "";
     function run() {
@@ -65,7 +49,7 @@ function nextPage(id) {
     }
 }
 
-// Timer
+// Timer (13 Dec 2026)
 const start = new Date("2026-12-13T00:00:00");
 setInterval(() => {
     const diff = new Date() - start;
@@ -76,7 +60,6 @@ setInterval(() => {
     document.getElementById("timer").innerText = `Together: ${d}d ${h}h ${m}m ${s}s`;
 }, 1000);
 
-// Player Controls
 function togglePlay() { 
     if(song.paused) { song.play(); document.getElementById('playBtn').innerText = "⏸️"; }
     else { song.pause(); document.getElementById('playBtn').innerText = "▶️"; }
