@@ -2,31 +2,32 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>For My Pyaara Panguin - Reshmin</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-    <!-- Confetti Library for celebration -->
+    <!-- Confetti Library -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <div id="heart-trail-container"></div>
-
-    <audio id="mySong" loop>
+    <!-- GAANA YAHAN HAI -->
+    <audio id="mySong" preload="auto" loop>
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
     <!-- PAGE 1: LOGIN -->
     <section id="page1" class="active">
-        <div class="glass-card floating">
+        <div class="glass-card">
             <div class="panguin-emoji">🐧</div>
-            <h3 id="greeting">Hello, Reshmin!</h3>
+            <h3 id="greeting">Loading...</h3>
             <h2 class="question">You love me??</h2>
             <div class="btn-group">
-                <button class="main-btn yes-btn" onclick="startCelebration()">Yes ❤️</button>
+                <button class="main-btn yes-btn" onclick="startEverything()">Yes ❤️</button>
+                <!-- NO button par onclick aur onmouseover dono hain -->
                 <button class="main-btn no-btn" id="noBtn" onmouseover="moveNoButton()" onclick="handleNo()">No 🥺</button>
             </div>
+            <!-- Error message ka ID check kar lena -->
             <p id="error-msg">Galat jawaab! Click on YES 😤</p>
         </div>
     </section>
@@ -36,7 +37,7 @@
         <div class="glass-card">
             <h1 class="glow-text">I Knew It! ✨</h1>
             <p class="sweet-msg typewriter" id="msg-text"></p>
-            <button class="main-btn" id="next-to-photo" style="display:none" onclick="nextPage('page3')">Next: Something Special ➡️</button>
+            <button class="main-btn" id="nextBtn" style="display:none; margin-top: 20px;" onclick="nextPage('page3')">Something Special ➡️</button>
         </div>
     </section>
 
@@ -45,9 +46,9 @@
         <div class="glass-card">
             <div class="photo-wrapper">
                 <img src="https://i.ibb.co/KcYC5fvP/IMG-20261221-193933-217.jpg" alt="Reshmin" class="main-photo">
-                <div class="photo-caption pulse">MERA PYAARAA PANGUIN 🐧</div>
+                <div class="photo-caption">MERA PYAARAA PANGUIN 🐧</div>
             </div>
-            <p class="photo-note italic">Our first photo of many more to come... 📸✨</p>
+            <p style="font-style: italic; font-size: 0.9rem;">Our first photo... of many more to come! 📸✨</p>
             <button class="main-btn" onclick="nextPage('page4')">Read My Heart 💌</button>
         </div>
     </section>
@@ -55,22 +56,22 @@
     <!-- PAGE 4: LETTER -->
     <section id="page4">
         <div class="glass-card letter-card">
-            <h1>Dear Reshmin...</h1>
+            <h1>Dear Reshmin,</h1>
             <div id="typewriter-letter" class="letter-content"></div>
             <div class="timer-final" id="timer"></div>
-            <p class="signoff">Yours, Forever ❤️</p>
-            <button class="main-btn" onclick="location.reload()">Start Over 🔄</button>
+            <p style="text-align: right; font-family: 'Dancing Script', cursive; font-size: 1.5rem; margin-top: 20px;">Yours, Forever ❤️</p>
+            <button class="main-btn" onclick="location.reload()">Start Again 🔄</button>
         </div>
     </section>
 
+    <!-- MUSIC PLAYER -->
     <div id="player-container" class="hide-player">
-        <div class="song-info">🎵 Tu Chahiye - Atif Aslam</div>
-        <div class="controls">
+        <p style="font-size: 0.8rem; margin-bottom: 5px;">🎵 Tu Chahiye - Atif Aslam</p>
+        <div class="controls" style="display: flex; justify-content: center; gap: 10px;">
             <button onclick="changeTime(-10)">⏪</button>
             <button id="playBtn" onclick="togglePlay()">⏸️</button>
             <button onclick="changeTime(10)">⏩</button>
         </div>
-        <div class="progress-container"><div id="progress"></div></div>
     </div>
 
     <script src="script.js"></script>
