@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Pyaara Panguin - Reshmin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- PAGE 1: THE LOVE TEST -->
+    <section id="page1" class="active">
+        <div class="glass-card">
+            <div class="panguin-emoji">🐧</div>
+            <h1>Hey Reshmin!</h1>
+            <h2 class="question">You love me??</h2>
+            
+            <div class="btn-group">
+                <button class="main-btn yes-btn" onclick="nextPage('page2')">Yes ❤️</button>
+                <button class="main-btn no-btn" onclick="handleNo()">No 🥺</button>
+            </div>
+            
+            <p id="error-msg">Galat jawaab! Click on YES 😤</p>
+        </div>
+    </section>
+
+    <!-- PAGE 2: PYAARA MESSAGE -->
+    <section id="page2">
+        <div class="glass-card">
+            <h1>I Knew It! ✨</h1>
+            <p class="sweet-msg">
+                Mujhe pata tha tum 'Yes' hi kahogi! ❤️ <br><br>
+                Reshmin, in a world full of temporary things, you are my permanent feeling. 
+                Tujhse baat karna, tujhe sochna... sab kuch kitna sukoon deta hai na? 
+                Tu sirf meri partner nahi, meri favorite person hai!
+            </p>
+            <button class="main-btn" onclick="nextPage('page3')">Next: Something Special ➡️</button>
+        </div>
+    </section>
+
+    <!-- PAGE 3: THE PHOTO SECTION -->
+    <section id="page3">
+        <div class="glass-card">
+            <div class="photo-wrapper">
+                <img src="https://i.ibb.co/KcYC5fvP/IMG-20261221-193933-217.jpg" alt="Reshmin" class="main-photo">
+                <div class="photo-caption">MERA PYAARAA PANGUIN 🐧</div>
+            </div>
+            <div class="photo-note">
+                <p>I know humare paas abhi sirf ek hi photo hai, par don't worry my love... 
+                Ye toh bas shuruat hai. Jald hi hamari gallery aisi hazaron photos se bhari hogi. 
+                Our best moments are yet to be captured! 📸✨</p>
+            </div>
+            <button class="main-btn" onclick="nextPage('page4')">Read My Heart 💌</button>
+        </div>
+    </section>
+
+    <!-- PAGE 4: THE FINAL LETTER -->
+    <section id="page4">
+        <div class="glass-card letter-card">
+            <h1>To My Dearest Reshmin,</h1>
+            <div class="letter-content">
+                <p>Humara ye khoobsurat rishta <strong>13th December 2026</strong> ko shuru hua tha...</p>
+                <p>Bhale hi hume zyada time nahi hua saath mein, par jitna bhi waqt guzra hai, wo meri life ka sabse best part hai. </p>
+                
+                <p>Teri aankhein... uff! <strong>Your eyes are like a galaxy, and I’m happily lost in them.</strong> 
+                Jab bhi tu mujhe dekhti hai, aisa lagta hai ki duniya thamm gayi hai.</p>
+
+                <p class="pickup-line">"Are you a magician? Because whenever I look at you, everyone else disappears." ✨</p>
+
+                <p>I promise to be your 'Pyaara Panguin' partner forever. Let's make this journey unforgettable!</p>
+                
+                <div class="timer-final" id="timer">Loading our time...</div>
+            </div>
+            <p class="signoff">With all my love,<br>Yours Forever ❤️</p>
+            <button class="main-btn" onclick="nextPage('page1')">Go Back to Start 🔄</button>
+        </div>
+    </section>
+
+    <!-- Spotify Player -->
+    <div class="spotify-player">
+        <div class="music-note">🎵 For My Pyaara Panguin...</div>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3y79T57f1SAsHkS8SscYfP?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
