@@ -1,57 +1,161 @@
-* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; } /* Custom Cursor Trail */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #ffc1e3 0%, #f8bbd0 50%, #f48fb1 100%);
-    min-height: 100vh; display: flex; justify-content: center; align-items: center;
-    color: #4a1c2c; padding: 20px; overflow: hidden;
+    background: linear-gradient(135deg, #ffc1e3 0%, #f8bbd0 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Mobile par upar se thoda space rahega */
+    color: #4a1c2c;
+    padding: 20px;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+section {
+    display: none;
+    width: 100%;
+    max-width: 400px; /* Card ki width control karne ke liye */
+    margin-top: 40px; /* Card thoda niche se shuru ho */
+    animation: fadeIn 0.5s ease;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .glass-card {
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 40px; padding: 35px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-    text-align: center; width: 100%; transition: 0.5s;
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%; /* Mobile screen ki width pakdega */
 }
 
-/* Floating Animation */
-.floating { animation: float 3s ease-in-out infinite; }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-
-.glow-text { text-shadow: 0 0 10px #ff4081; color: #ff4081; }
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #ff4081;
+    margin-bottom: 15px;
+}
 
 .main-btn {
-    background: #ff4081; color: white; border: none; padding: 14px 30px;
-    border-radius: 50px; cursor: pointer; font-weight: 600;
-    box-shadow: 0 10px 20px rgba(255, 64, 129, 0.3); transition: 0.3s;
+    background: #ff4081;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%; /* Button poora bada dikhega */
+    box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
 }
 
-.main-btn:hover { transform: scale(1.1); box-shadow: 0 15px 25px rgba(255, 64, 129, 0.5); }
+/* Image styling fix */
+.photo-wrapper {
+    width: 100%;
+    margin-bottom: 15px;
+}
 
-/* Custom Heart Trail Effect */
+.main-photo {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 6px solid white;
+}
+
+.photo-caption {
+    margin-top: 10px;
+    font-weight: 700;
+    color: #ff4081;
+    font-size: 1.1rem;
+}
+
+/* Letter Section Fix */
+.letter-card {
+    text-align: left;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.letter-content p {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.timer-final {
+    font-weight: bold;
+    color: #ff4081;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.5);
+    padding: 10px;
+    border-radius: 15px;
+}
+
+/* Heart Trail */
 .heart-trail {
-    position: fixed; pointer-events: none;
-    font-size: 15px; animation: heart-fly 1s linear forwards;
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    animation: fly 1s linear forwards;
+    z-index: 9999;
 }
-@keyframes heart-fly {
-    to { transform: translateY(-100px) scale(0); opacity: 0; }
-}
+@keyframes fly { to { transform: translateY(-100px); opacity: 0; } }
 
-/* Photo Pulse */
-.pulse { animation: pulse-text 2s infinite; }
-@keyframes pulse-text { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-
-.letter-card { text-align: left; max-height: 75vh; overflow-y: auto; }
-
-/* Player Progress */
-.progress-container { background: rgba(0,0,0,0.1); height: 5px; margin-top: 10px; border-radius: 10px; }
-#progress { background: white; height: 100%; width: 0; border-radius: 10px; transition: 0.2s; }
-
+/* Player Fix */
 #player-container {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: rgba(255, 64, 129, 0.9); padding: 15px 30px; border-radius: 30px;
-    width: 320px; z-index: 1000;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff4081;
+    color: white;
+    padding: 15px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+    z-index: 1000;
+    transition: 0.5s;
 }
+
 .hide-player { bottom: -200px !important; }
+
+.controls {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+}
+
+.controls button {
+    background: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 15px;
+    color: #ff4081;
+    font-weight: bold;
+}
+
+.prog-bg { background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; margin-top: 5px; }
+#progress { background: white; height: 100%; width: 0%; border-radius: 3px; }
