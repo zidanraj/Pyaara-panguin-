@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>For My Pyaara Panguin - Reshmin</title>
+    <title>For My Reshmin</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-    <!-- Confetti Library -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <!-- GAANA YAHAN HAI -->
-    <audio id="mySong" preload="auto" loop>
+    <!-- GAANA: Folder mein 'music.mp3' hona zaroori hai -->
+    <audio id="mySong" loop preload="auto">
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
@@ -24,11 +23,9 @@
             <h2 class="question">You love me??</h2>
             <div class="btn-group">
                 <button class="main-btn yes-btn" onclick="startEverything()">Yes ❤️</button>
-                <!-- NO button par onclick aur onmouseover dono hain -->
                 <button class="main-btn no-btn" id="noBtn" onmouseover="moveNoButton()" onclick="handleNo()">No 🥺</button>
             </div>
-            <!-- Error message ka ID check kar lena -->
-            <p id="error-msg">Galat jawaab! Click on YES 😤</p>
+            <p id="error-msg" style="display:none; color:#ff4081; margin-top:15px; font-weight:bold;">Galat jawaab! Click on YES 😤</p>
         </div>
     </section>
 
@@ -37,7 +34,7 @@
         <div class="glass-card">
             <h1 class="glow-text">I Knew It! ✨</h1>
             <p class="sweet-msg typewriter" id="msg-text"></p>
-            <button class="main-btn" id="nextBtn" style="display:none; margin-top: 20px;" onclick="nextPage('page3')">Something Special ➡️</button>
+            <button class="main-btn" id="nextBtn" style="display:none; margin-top:20px;" onclick="nextPage('page3')">Next: Something Special ➡️</button>
         </div>
     </section>
 
@@ -48,8 +45,11 @@
                 <img src="https://i.ibb.co/KcYC5fvP/IMG-20261221-193933-217.jpg" alt="Reshmin" class="main-photo">
                 <div class="photo-caption">MERA PYAARAA PANGUIN 🐧</div>
             </div>
-            <p style="font-style: italic; font-size: 0.9rem;">Our first photo... of many more to come! 📸✨</p>
-            <button class="main-btn" onclick="nextPage('page4')">Read My Heart 💌</button>
+            <p style="font-style: italic; font-size: 0.95rem; line-height: 1.4;">
+                You look so beautiful! ✨ <br>
+                I know abhi sirf tumhari ye ek hi photo hai, par don't worry... Jald hi hamari dher saari photos hogi! 📸
+            </p>
+            <button class="main-btn" style="margin-top:20px;" onclick="nextPage('page4')">Read My Heart 💌</button>
         </div>
     </section>
 
@@ -64,10 +64,10 @@
         </div>
     </section>
 
-    <!-- MUSIC PLAYER -->
+    <!-- PLAYER -->
     <div id="player-container" class="hide-player">
         <p style="font-size: 0.8rem; margin-bottom: 5px;">🎵 Tu Chahiye - Atif Aslam</p>
-        <div class="controls" style="display: flex; justify-content: center; gap: 10px;">
+        <div class="controls" style="display: flex; justify-content: center; gap: 15px;">
             <button onclick="changeTime(-10)">⏪</button>
             <button id="playBtn" onclick="togglePlay()">⏸️</button>
             <button onclick="changeTime(10)">⏩</button>
