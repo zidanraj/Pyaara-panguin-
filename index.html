@@ -3,19 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>For My Reshmin</title>
+    <title>For My Pyaara Panguin - Reshmin</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <!-- GAANA: Folder mein 'music.mp3' hona zaroori hai -->
-    <audio id="mySong" loop preload="auto">
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- PAGE 1: LOGIN -->
+    <!-- PAGE 1: THE LOVE TEST -->
     <section id="page1" class="active">
         <div class="glass-card">
             <div class="panguin-emoji">🐧</div>
@@ -25,54 +21,48 @@
                 <button class="main-btn yes-btn" onclick="startEverything()">Yes ❤️</button>
                 <button class="main-btn no-btn" id="noBtn" onmouseover="moveNoButton()" onclick="handleNo()">No 🥺</button>
             </div>
-            <p id="error-msg" style="display:none; color:#ff4081; margin-top:15px; font-weight:bold;">Galat jawaab! Click on YES 😤</p>
+            <p id="error-msg">Galat jawaab! Click on YES 😤</p>
         </div>
     </section>
 
-    <!-- PAGE 2: MESSAGE -->
+    <!-- PAGE 2: TRANSITION MESSAGE -->
     <section id="page2">
         <div class="glass-card">
             <h1 class="glow-text">I Knew It! ✨</h1>
             <p class="sweet-msg typewriter" id="msg-text"></p>
-            <button class="main-btn" id="nextBtn" style="display:none; margin-top:20px;" onclick="nextPage('page3')">Next: Something Special ➡️</button>
+            <button class="main-btn" id="nextBtn" style="display:none; margin-top: 20px;" onclick="nextPage('page3')">Next: Something Special ➡️</button>
         </div>
     </section>
 
-    <!-- PAGE 3: PHOTO -->
+    <!-- PAGE 3: PHOTO SECTION -->
     <section id="page3">
         <div class="glass-card">
             <div class="photo-wrapper">
                 <img src="https://i.ibb.co/KcYC5fvP/IMG-20261221-193933-217.jpg" alt="Reshmin" class="main-photo">
                 <div class="photo-caption">MERA PYAARAA PANGUIN 🐧</div>
             </div>
-            <p style="font-style: italic; font-size: 0.95rem; line-height: 1.4;">
-                You look so beautiful! ✨ <br>
-                I know abhi sirf tumhari ye ek hi photo hai, par don't worry... Jald hi hamari dher saari photos hogi! 📸
-            </p>
+            <div class="photo-desc">
+                <p>You look so beautiful! ✨</p>
+                <p style="font-size: 0.85rem; margin-top: 10px; font-style: italic;">
+                    I know abhi sirf tumhari ye ek hi photo hai, par don't worry... Jald hi hamari dher saari photos hogi! 📸
+                </p>
+            </div>
             <button class="main-btn" style="margin-top:20px;" onclick="nextPage('page4')">Read My Heart 💌</button>
         </div>
     </section>
 
-    <!-- PAGE 4: LETTER -->
+    <!-- PAGE 4: THE LONG EMOTIONAL LETTER -->
     <section id="page4">
         <div class="glass-card letter-card">
-            <h1>Dear Reshmin,</h1>
-            <div id="typewriter-letter" class="letter-content"></div>
+            <h1 style="font-size: 2rem;">Dear Reshmin...</h1>
+            <div id="typewriter-letter" class="letter-content">
+                <!-- Letter will be typed here -->
+            </div>
             <div class="timer-final" id="timer"></div>
-            <p style="text-align: right; font-family: 'Dancing Script', cursive; font-size: 1.5rem; margin-top: 20px;">Yours, Forever ❤️</p>
-            <button class="main-btn" onclick="location.reload()">Start Again 🔄</button>
+            <p class="signoff">With all my love,<br>Yours Forever ❤️</p>
+            <button class="main-btn" onclick="location.reload()" style="margin-top: 20px;">Start Again 🔄</button>
         </div>
     </section>
-
-    <!-- PLAYER -->
-    <div id="player-container" class="hide-player">
-        <p style="font-size: 0.8rem; margin-bottom: 5px;">🎵 Tu Chahiye - Atif Aslam</p>
-        <div class="controls" style="display: flex; justify-content: center; gap: 15px;">
-            <button onclick="changeTime(-10)">⏪</button>
-            <button id="playBtn" onclick="togglePlay()">⏸️</button>
-            <button onclick="changeTime(10)">⏩</button>
-        </div>
-    </div>
 
     <script src="script.js"></script>
 </body>
